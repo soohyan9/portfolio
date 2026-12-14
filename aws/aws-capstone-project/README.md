@@ -27,7 +27,7 @@
 
 # My Role
 
-**참여 단계: ① Raw 데이터 수집 · ② AWS Glue Crawler · ⑥ QuickSight 데이터 시각화**
+참여 단계: ① Raw 데이터 수집 · ② AWS Glue Crawler · ⑥ QuickSight 데이터 시각화
 
 # Repository Structure
 
