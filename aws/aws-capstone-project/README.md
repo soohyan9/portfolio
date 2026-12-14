@@ -11,7 +11,6 @@
 | 수집 기간     | 2016년 ~ 2025년        |
 
 # Data Processing Pipeline
-
 ##### ① Raw 데이터 수집
 - 원본 CSV 파일을 S3에 업로드
 ##### ② AWS Glue Crawler
@@ -30,7 +29,6 @@
 참여 단계: ① Raw 데이터 수집 · ② AWS Glue Crawler · ⑥ QuickSight 데이터 시각화
 
 # Repository Structure
-
 ```text
 aws-capstone-project/
 ├── README.md
