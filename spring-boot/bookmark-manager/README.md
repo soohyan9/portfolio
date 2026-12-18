@@ -1,4 +1,4 @@
-![[file:C:/Users/budin/OneDrive/바탕 화면/2607~/github_pf/spring-boot/bookmark-manager/docs/bookmark_modal_ui.png]]# Bookmark Manager (Spring Boot REST API)
+# Bookmark Manager (Spring Boot REST API)
 ## 1. Project Overview
 웹페이지 URL과 메모를 저장·관리하는 **북마크 관리 REST API 및 웹 서비스**입니다.  
 Spring Boot와 JPA를 기반으로 CRUD 기능을 구현했으며, **Jsoup 웹 크롤링**을 연동해 URL 입력 시 페이지 제목을 자동으로 수집·저장하도록 구성했습니다.
