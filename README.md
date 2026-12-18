@@ -2,6 +2,7 @@
 **Data Engineering · Machine Learning · AI**
 
 데이터 수집부터 저장·처리, 분석 및 AI 응용까지 직접 구현한 프로젝트를 기록합니다.
+
 📧 Email: [soohyangk1@gmail.com](mailto:soohyangk1@gmail.com)
 
 ```text
