@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Bookmark</title>
+	<!-- Bootstrap  -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+	<!-- css -->
+	<link rel="stylesheet" href="/css/style.css">
+	<style>
+	</style>
+</head>
+
+<body>
+	<!-- Content -->
+	<h1>Bookmark</h1>
+	<button id="btn-first">Hi.</button>
+	<button id="btn-bookmark-list">북마크목록조회</button>
+	<button id="btn-bookmark-form" type="button" class="btn btn-primary" data-bs-toggle="modal"
+		data-bs-target="#newFormModal">북마크등록</button>
+
+	<!-- 북마크 등록 Modal -->
+	<div class="modal fade" id="newFormModal" tabindex="-1" aria-labelledby="newFormModal" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="newFormModalLabel">Bookmark 등록</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				
+				<div class="modal-body">
+					<!-- 북마크 등록 양식 부분 -->
+					<form class="row g-3" id="newInputForm">
+						<div class="col-12">
+							<label for="savedDate" class="form-label">savedDate</label>
+							<input type="text" class="form-control" id="savedDate" name="savedDate" placeholder="20240606">
+						</div>
+						<div class="col-12">
+							<label for="pageUrl" class="form-label">pageUrl</label>
+							<input type="text" class="form-control" id="pageUrl" name="pageUrl"
+								placeholder="https://~">
+						</div>
+						<div class="col-12">
+							<label for="pageTitle" class="form-label">pageTitle</label>
+							<input type="text" class="form-control" id="pageTitle" name="pageTitle"
+								placeholder="Bootstrap 홈페이지">
+						</div>
+						<div class="col-12">
+							<label for="description" class="form-label">description</label>
+							<input type="text" class="form-control" id="description" name="description"
+								placeholder="프론트엔드 디자인">
+						</div>
+						<div class="col-12">
+							<label for="remark" class="form-label">remark</label>
+							<textarea class="form-control" id="remark" name="remark"
+								placeholder=""></textarea>
+						</div>
+					</form>					
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" id="btn-new-save">Save changes</button>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+
+	<!-- 북마크 수정 Modal -->
+	<div class="modal fade" id="updateFormModal" tabindex="-1" aria-labelledby="updateFormModal" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="updateFormModalLabel">Bookmark 수정화면</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				
+				<div class="modal-body">
+					<!-- 북마크 수정 양식 부분 -->
+					<form class="row g-3" id="updateInputForm">
+						<div class="col-12">
+							<label for="update-id" class="form-label">Id</label>
+							<input type="text" class="form-control" id="update-id" name="update-id"
+								required>
+						</div>
+						<div class="col-12">
+							<label for="update-savedDate" class="form-label">savedDate</label>
+							<input type="text" class="form-control" id="update-savedDate" name="update-savedDate" placeholder="20240606"
+								required>
+						</div>
+						<div class="col-12">
+							<label for="update-pageUrl" class="form-label">pageUrl</label>
+							<input type="text" class="form-control" id="update-pageUrl" name="update-pageUrl"
+								placeholder="https://~">
+						</div>		
+						<div class="col-12">
+							<label for="update-pageTitle" class="form-label">pageTitle</label>
+							<input type="text" class="form-control" id="update-pageTitle" name="update-pageTitle"
+								placeholder="Bootstrap 홈페이지">
+						</div>
+						<div class="col-12">
+							<label for="update-description" class="form-label">description</label>
+							<input type="text" class="form-control" id="update-description" name="update-description"
+								placeholder="프론트엔드 디자인">
+						</div>
+						<div class="col-12">
+							<label for="update-remark" class="form-label">remark</label>
+							<textarea class="form-control" id="update-remark" name="update-remark"
+								placeholder=""></textarea>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" id="btn-update-save">수정</button>
+					<button type="button" class="btn btn-danger" id="btn-delete-save">삭제</button>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+
+
+	<table id="bookmark-list-table" boder="1">
+	</table>
+
+	<!-- Bootstrap  -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+		crossorigin="anonymous"></script>
+
+	<!-- Jquery -->
+	<script src="https://code.jquery.com/jquery-3.7.1.js"
+		integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+	<!-- javascript -->
+	<script type="text/javascript">
+		$(document).ready(function () {
+			console.log("Bookmark page opened.");
+			
+			// Hi 버튼클릭
+			$("#btn-first").on("click", function () {
+				console.log("Welcome.");
+			});
+			
+			// 북마크목록조회 버튼클릭
+			$("#btn-bookmark-list").on("click", function () {
+				//글자수제한
+				function truncateText(text, maxLength) {
+				  if (text.length > maxLength) {
+				    return text.slice(0, maxLength) + '...';
+				  }
+				  return text;
+				}
+				
+				console.log("btn-coffee-list clicked.");
+				$.ajax({
+					type: "GET",
+					url: "http://localhost:8080/api/bookmark",
+					success: function (result) {
+						var htmls = "";
+						$("#bookmark-list-table").html("");
+						$("<tr>", {
+							html: "<td width = 50>" + "id" + "</td>" +
+								"<td width=100>" + "savedDate" + "</td>" +
+								"<td width=250>" + "pageUrl" + "</td>" +
+								"<td width=250>" + "pageTitle" + "</td>" +
+								"<td width=250>" + "description" + "</td>" +
+								"<td width=250>" + "remark" + "</td></tr>"
+						}).appendTo("#bookmark-list-table")
+						$.each(result, function (index, item) {
+							console.log(index); console.log(item);
+							htmls += '<tr>';
+							htmls += '<td>' + item.id + '</td>';
+							htmls += '<td>' + truncateText(this.savedDate, 10) + '</td>';
+							htmls += '<td class=list-pageUrl><a href="' + this.pageUrl + '" target="_blank">'
+										+ truncateText(this.pageUrl, 60) + '</a></td>';
+							htmls += '<td class=list-pageTitle>' + truncateText(this.pageTitle, 60) + '</td>';
+							htmls += '<td class=list-description>' +  truncateText(this.description, 60) + '</td>';
+							htmls += '<td class=list-remark>' + truncateText(this.remark, 200) + '</td>';
+							htmls += '</tr>';
+						});
+						$("#bookmark-list-table").append(htmls);
+					}
+				});
+			});
+
+			// 페이지 로딩 후 바로 조회
+			document.getElementById("btn-bookmark-list").click();
+
+			// 등록폼 버튼클릭 - 오늘날짜 자동채우기
+			$("#btn-bookmark-form").on("click", function () {
+				console.log("btn-update-save 버튼 클릭.");
+				//한개씩가져옴 ->로컬시간기준
+				const today = new Date();           // 현재 로컬 시간으로 Date 객체 생성
+				const year = today.getFullYear();   // 2025 (예)
+				const month = String(today.getMonth() + 1).padStart(2, '0');  // 월, 1~12 -> '01'~'12'
+				const day = String(today.getDate()).padStart(2, '0');         // 일, 1~31 -> '01'~'31'
+				const formattedDate = `${year}-${month}-${day}`;
+				$('#savedDate').val(formattedDate);
+				/* UTC기준
+				const today = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
+				$('#savedDate').val(today);
+				*/
+			});
+			
+			// 등록폼 - pageUrl입력 받아 pageTitle 채우기
+			$('input[name="pageUrl"]').on('change', function() {
+			  const url = $(this).val();
+			  if (!url) return;
+				
+				$.ajax({
+					url: 'http://localhost:8080/api/fetch-title',
+			        type: 'GET',
+			        data: { url: url },
+			        success: function(title) {
+			          $('input[name="pageTitle"]').val(title);
+			        },
+			        error: function() {
+			          console.log("제목 가져오기 실패");
+				  	}
+				});
+			});
+
+			// 등록폼 - save 버튼클릭
+			$("#btn-new-save").on("click", function () {
+				console.log("btn-new-save 버튼 클릭.");
+
+				const newFormData = {
+					savedDate: $('input[name="savedDate"]').val(),
+					pageUrl: $('input[name="pageUrl"]').val(),
+					pageTitle: $('input[name="pageTitle"]').val(),
+					description: $('input[name="description"]').val(),
+					remark: $('textarea[name="remark"]').val()
+				};
+
+				console.log(newFormData);
+				console.log(JSON.stringify(newFormData));
+
+				// AJax 등록 호출 부분
+				$.ajax({
+					type: "POST",
+					url: "http://localhost:8080/api/bookmark",
+					data: JSON.stringify(newFormData),
+					contentType: 'application/json',
+					success: function (result) {
+						console.log("성공적으로 저장되어었습니다.");
+
+						// 모달 닫기
+						$("#newFormModal").modal("hide");
+						$("#newInputForm")[0].reset();
+
+						// 등록 후 페이지 재조회
+						document.getElementById("btn-bookmark-list").click();
+
+					}
+				});
+			});
+
+
+			// 목록 클릭 -> 수정폼(테이블데이터로 채우기)
+			$("#bookmark-list-table").on('click', 'tr', function () {
+				//var row = $("#bookmark-list-table").closest("tr");
+
+				var rowData = $(this).children('td').map(function () {
+					return $(this).text();
+				}).get();
+				$('input[name="update-id"]').val(rowData[0]);
+				$('input[name="update-savedDate"]').val(rowData[1]);
+				$('input[name="update-pageUrl"]').val(rowData[2]);
+				$('input[name="update-pageTitle"]').val(rowData[3]);
+				$('input[name="update-description"]').val(rowData[4]);
+				$('textarea[name="update-remark"]').val(rowData[5]);
+
+				$("#updateFormModal").modal("show");
+
+			});
+			
+			// 수정폼 - pageUrl입력 받아 pageTitle 채우기
+			$('input[name="update-pageUrl"]').on('change', function() {
+			  const url = $(this).val();
+			  if (!url) return;
+
+			  $.ajax({
+			    url: 'http://localhost:8080/api/fetch-title',
+			    type: 'GET',
+			    data: { url: url },
+			    success: function(title) {
+			      $('input[name="update-pageTitle"]').val(title);
+			    },
+			    error: function() {
+			      console.log("제목 가져오기 실패");
+			    }
+			  });
+			});
+			
+			// 수정폼 - 수정 버튼클릭
+			$("#btn-update-save").on("click", function () {
+				console.log("btn-update-save 버튼 클릭.");
+				
+				const updateFormData = {
+					id: $('input[name="update-id"]').val(),
+					savedDate: $('input[name="update-savedDate"]').val(),
+					pageUrl: $('input[name="update-pageUrl"]').val(),
+					pageTitle: $('input[name="update-pageTitle"]').val(),
+					description: $('input[name="update-description"]').val(),
+					remark: $('textarea[name="update-remark"]').val()
+				};
+
+				console.log(updateFormData);
+				console.log(JSON.stringify(updateFormData));
+
+				// AJax 등록 호출 부분
+				$.ajax({
+					type: "PUT",
+					url: "http://localhost:8080/api/bookmark",
+					data: JSON.stringify(updateFormData),
+					contentType: 'application/json',
+					success: function (result) {
+						console.log("성공적으로 저장되어었습니다.");
+
+						// 모달 닫기
+						$("#updateFormModal").modal("hide");
+						$("#updateInputForm")[0].reset();
+
+						// 전체를 조회하는 버튼 클릭
+						document.getElementById("btn-bookmark-list").click();
+					}
+				});				
+				
+			});
+			
+			// 수정폼 - 삭제 버튼클릭
+			$("#btn-delete-save").on("click", function () {
+				console.log("btn-delete-save 버튼 클릭.");
+				
+				const deleteFormData = {
+					id: $('input[name="update-id"]').val()
+				};
+
+				// AJax 등록 호출 부분
+				$.ajax({
+					type: "DELETE",
+					url: "http://localhost:8080/api/bookmark",
+					data: JSON.stringify(deleteFormData),
+					contentType: 'application/json',
+					success: function (result) {
+						console.log("성공적으로 삭제되었습니다.");
+
+						// 모달 닫기
+						$("#updateFormModal").modal("hide");
+						$("#updateInputForm")[0].reset();
+
+						// 전체를 조회하는 버튼 클릭
+						document.getElementById("btn-bookmark-list").click();
+					},
+					error: function () {
+						console.log("삭제시 에러가 발생했습니다.");
+					}
+				});				
+			});
+			
+
+			
+			
+			
+		});
+
+	</script>
+
+</body>
+
+</html>
