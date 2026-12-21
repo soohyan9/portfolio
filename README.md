@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36658104/README.md)
 # PORTFOLIO 
 **Data Engineering · Machine Learning · AI**
 
