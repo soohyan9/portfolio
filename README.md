@@ -31,7 +31,7 @@ portfolio/
 
 | 프로젝트                                                                                     | 한 줄 설명                                 |
 | ---------------------------------------------------------------------------------------- | -------------------------------------- |
-| [`aws/seoul-bike-analysis/`](./aws/seoul-bike-analysis/)                                 | AWS 기반 서울시 따릉이 데이터 수집·저장·분석 파이프라인 구축   |
+| [`aws/seoul-bike-analysis/`](./aws/seoul-bike-analysis/)                                 | AWS 서울시 따릉이 데이터 수집·저장·분석 파이프라인 구축   |
 | [`hdfs/hadoop-nosql-labs/`](./hdfs/hadoop-nosql-labs/)                                   | Hadoop·NoSQL 분산 저장·처리 실습 및 AWS 아키텍처 매핑 |
 | [`data-analysis/traffic-accident-analysis/`](./data-analysis/traffic-accident-analysis/) | 한국도로교통공단 사고 데이터 교차 정규화 및 위험지수 시각화      |
 | [`machine-learning/smart-farm-prediction/`](./machine-learning/smart-farm-prediction/)   | 스마트팜 센서 데이터 기반 머신러닝 예측 모델 구현           |
