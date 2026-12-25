@@ -22,7 +22,7 @@
 | [`aws/seoul-bike-analysis/`](./aws/seoul-bike-analysis/)                                 | AWS 서울시 따릉이 데이터 수집·저장·분석 파이프라인 구축      |
 | [`hdfs/hadoop-nosql-labs/`](./hdfs/hadoop-nosql-labs/)                                   | Hadoop·NoSQL 분산 저장·처리 실습 및 AWS 아키텍처 매핑 |
 | [`data-analysis/traffic-accident-analysis/`](./data-analysis/traffic-accident-analysis/) | 한국도로교통공단 사고 데이터 교차 정규화 및 위험지수 시각화      |
-| [`data-analysis/mbti-matching/`](./data-analysis/mbti-matching/)                         | 고령층 멘토-멘티 성향 매칭 통계 검증·규칙 기반 점수화        |
+| [`data-analysis/mbti-matching/`](./data-analysis/mbti-matching/)                         | 고령층 멘토-멘티 mbti 선호 성향 통계 검정 · 규칙 기반 점수화        |
 | [`machine-learning/smart-farm-prediction/`](./machine-learning/smart-farm-prediction/)   | 스마트팜 센서 데이터 기반 머신러닝 예측 모델 구현           |
 | [`ai/ai-agent-sub-brain/`](./ai/ai-agent-sub-brain/)                                     | SHA-256 기반 중복 제거 파일 정리 자동화 AI Agent 개발 |
 | [`ai/rag-chatbot/`](./ai/rag-chatbot/)                                                   | RAG 문서 질의응답 챗봇 구현                      |
