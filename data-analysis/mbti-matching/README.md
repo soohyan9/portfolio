@@ -1,6 +1,6 @@
 # MBTI Matching Analysis (고령층 디지털 학습 지원 앱)
 ## 1. Project Overview
-고령층 디지털 학습 지원 앱(캡스톤 디자인)에서 사용자 성향에 따른 그룹 매칭을 위해 통계 검증(Python)을 토대로 규칙 기반 매칭 점수 설계 및 데이터 시각화(Power BI)를 수행.
+고령층 디지털 학습 지원 앱(캡스톤 디자인)에서 사용자 성향에 따른 그룹 매칭을 위해, 통계 검증을 토대로 규칙 기반 매칭 점수 설계 수행.
 
 ![Team Pamphlet](./images/team_brochure.png)
 
