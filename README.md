@@ -11,7 +11,7 @@
 | --------- | ---------------------------- | ------------------------------------- |
 | **수집·연동** | IoT, REST API, Sqoop·Flume   | `iot/`, `spring-boot/`, `hdfs/`       |
 | **저장·처리** | AWS, Hadoop(HDFS·Hive·HBase) | `aws/`, `hdfs/`                       |
-| **분석·ML** | Python(EDA·머신러닝)          | `data-analysis/`, `machine-learning/` |
+| **분석·ML** | Python(EDA, 머신러닝)          | `data-analysis/`, `machine-learning/` |
 | **AI 응용** | LLM, RAG, Agent              | `ai/`                                 |
 
 ## 📌 Projects
